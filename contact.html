@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a consultation | Veridian Advisory</title>
+<meta name="description" content="Request a consultation with Veridian Advisory.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="main">
+<div class="page-title"><div class="wrap"><h1>Book a consultation</h1><p>Tell us a little about what you need. We reply within two working days.</p></div></div>
+<section><div class="wrap two">
+  <form id="cf" novalidate>
+    <div class="field"><label for="c-name">Name</label><input id="c-name" required autocomplete="name"></div>
+    <div class="field"><label for="c-email">Email</label><input id="c-email" type="email" required autocomplete="email"></div>
+    <div class="field"><label for="c-topic">What do you want to discuss?</label>
+      <select id="c-topic"><option>Building a portfolio</option><option>Understanding my risk profile</option><option>Tax on my investments</option><option>Something else</option></select></div>
+    <div class="field"><label for="c-msg">Message</label><textarea id="c-msg" rows="5"></textarea></div>
+    <p id="c-err" role="alert" style="color:var(--loss);min-height:1.4em"></p>
+    <button class="btn btn-ink" type="submit">Send request</button>
+    <p class="hint">This opens your email app with the message filled in. To receive requests directly, connect the form to a form service or your own server.</p>
+  </form>
+  <div class="prose">
+    <h2 style="margin-top:0">Before we talk</h2>
+    <p>It helps to have your risk profile from the <a href="tools.html#quiz">quiz</a> and a rough idea of the amount and time horizon.</p>
+    <p>Please do not send account passwords, PANs, or other sensitive identifiers by email.</p>
+  </div>
+</div></section>
+</main>
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script>
+document.getElementById("cf").addEventListener("submit", function(e){
+  e.preventDefault();
+  var n = document.getElementById("c-name").value.trim(), m = document.getElementById("c-email").value.trim(), err = document.getElementById("c-err");
+  if(!n){ err.textContent = "Enter your name."; return; }
+  if(!/^\S+@\S+\.\S+$/.test(m)){ err.textContent = "Enter a valid email address, like name@example.com."; return; }
+  err.textContent = "";
+  var body = "Name: "+n+"\nEmail: "+m+"\nTopic: "+document.getElementById("c-topic").value+"\n\n"+document.getElementById("c-msg").value;
+  location.href = "mailto:"+window.VERIDIAN_CONFIG.CONTACT_EMAIL+"?subject="+encodeURIComponent("Consultation request")+"&body="+encodeURIComponent(body);
+});
+</script>
+</body>
+</html>

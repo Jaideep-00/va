@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markets | Veridian Advisory</title>
+<meta name="description" content="Prices across global stocks, crypto, currencies and commodities.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="main">
+<div class="page-title"><div class="wrap">
+  <h1>Markets</h1>
+  <p>Global stocks, crypto, currencies against the rupee, and commodities.</p>
+</div></div>
+<section style="padding-top:36px"><div class="wrap">
+  <div class="toolbar">
+    <div class="mk-tabs" role="group" aria-label="Market type">
+      <button class="pill" data-k="stocks" aria-pressed="true">Stocks and ETFs</button>
+      <button class="pill" data-k="crypto" aria-pressed="false">Crypto</button>
+      <button class="pill" data-k="forex" aria-pressed="false">Currencies</button>
+      <button class="pill" data-k="commodities" aria-pressed="false">Commodities</button>
+    </div>
+    <div><span id="mk-badge" class="badge sample">Loading...</span> <span id="mk-time" class="muted" style="font-size:.85rem"></span></div>
+  </div>
+  <div id="mk-out"></div>
+  <div class="notice" id="mk-note"></div>
+  <p class="hint">Commodities are tracked through exchange-traded funds (gold, silver, oil), so prices are fund prices, not spot prices. Currency rates are reference rates and not what a bank or broker will give you.</p>
+</div></section>
+</main>
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/markets.js"></script>
+<script>
+(function(){
+  var M = window.VeridianMarkets, cfg = window.VERIDIAN_CONFIG, state = {kind:"stocks", res:null};
+  function render(){
+    var r = state.res; if(!r) return;
+    var list = r.data[state.kind], showInr = state.kind === "crypto";
+    document.getElementById("mk-out").innerHTML = '<div class="table-wrap"><table class="data"><thead><tr><th>Symbol</th><th>Name</th><th class="r">Price</th>'+(showInr?'<th class="r">In rupees</th>':'')+'<th class="r">Change</th></tr></thead><tbody>'+
+      list.map(function(p){
+        return '<tr><td><strong>'+p.sym+'</strong></td><td>'+p.name+'</td><td class="r num">'+M.money(p.price,p.cur)+'</td>'+(showInr?'<td class="r num">'+M.money(p.inr,"INR")+'</td>':'')+'<td class="r num">'+M.change(p.chg)+'</td></tr>';
+      }).join("")+'</tbody></table></div>';
+    var live = r.live[state.kind], b = document.getElementById("mk-badge");
+    b.textContent = live ? "Live data" : "Sample data"; b.className = "badge " + (live ? "live" : "sample");
+    document.getElementById("mk-time").textContent = live ? "Updated " + r.at.toLocaleTimeString() : "";
+    var note = document.getElementById("mk-note");
+    if(live){ note.style.display="none"; }
+    else {
+      note.style.display="block";
+      note.innerHTML = (state.kind==="stocks"||state.kind==="commodities") && !cfg.FINNHUB_KEY
+        ? '<b>Showing sample data.</b> Add your free Finnhub key in <code>js/config.js</code> to see live prices.'
+        : '<b>Showing sample data.</b> The live feed could not be reached. Check your connection, or the key and rate limit, and reload.';
+    }
+  }
+  document.querySelectorAll(".pill").forEach(function(p){
+    p.addEventListener("click", function(){
+      document.querySelectorAll(".pill").forEach(function(x){x.setAttribute("aria-pressed", x===p);});
+      state.kind = p.dataset.k; render();
+    });
+  });
+  function load(){ M.getMarkets().then(function(r){ state.res = r; render(); }); }
+  load(); setInterval(load, Math.max(30, cfg.REFRESH_SECONDS||60) * 1000);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veridian Advisory | Markets, risk and tax guidance</title>
+<meta name="description" content="Understand global markets, find your risk profile and plan a tax-aware portfolio with clear, plain-language guidance.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="main">
+<section class="hero" style="padding-bottom:80px"><div class="wrap grid">
+  <div>
+    <h1>Know what you are buying before you buy it.</h1>
+    <p class="lead">Check your risk profile, see how a sensible portfolio could be split, and learn what Indian tax will take from your gains. All before you place an order.</p>
+    <div class="actions">
+      <a class="btn btn-amber" href="tools.html#quiz">Find my risk profile</a>
+      <a class="btn btn-ghost" href="markets.html">See the markets</a>
+    </div>
+    <p class="fine">Educational guidance only. Not personalised investment advice. Investments can lose value.</p>
+  </div>
+  <div class="board" aria-label="Market board">
+    <div class="board-head"><span>Market board</span><span id="board-badge" class="badge sample">Sample data</span></div>
+    <table><tbody id="board-rows"></tbody></table>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head"><h2>From first question to a tax-checked plan</h2></div>
+  <ol class="steps">
+    <li><h3>Find your profile</h3><p>Eight questions on time horizon, income and how you handle losses.</p></li>
+    <li><h3>Split your money</h3><p>See a starting mix across equities, debt, gold and crypto, sized to your amount.</p></li>
+    <li><h3>Shortlist assets</h3><p>Filter stocks, ETFs, commodities and crypto by risk, yield and valuation.</p></li>
+    <li><h3>Check the tax</h3><p>Compare the old and new Indian tax regimes, including capital gains.</p></li>
+  </ol>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <div class="sec-head"><h2>What we help with</h2><p class="muted">Practical tools and plain explanations. You make the decisions.</p></div>
+  <div class="rows">
+    <div class="row"><h3>Market briefings</h3><p>Prices and daily moves across global stocks, crypto, currencies and commodities, in one place.</p><a class="go" href="markets.html">Open markets</a></div>
+    <div class="row"><h3>Risk profiling</h3><p>A short quiz that turns your situation into a clear risk profile, with a safety check for short horizons and missing emergency funds.</p><a class="go" href="tools.html#quiz">Take the quiz</a></div>
+    <div class="row"><h3>Portfolio planning</h3><p>A starting allocation for your amount and time horizon, plus a SIP calculator to see what regular investing can build.</p><a class="go" href="tools.html#alloc">Plan a portfolio</a></div>
+    <div class="row"><h3>Tax-aware investing</h3><p>Estimate tax on salary, equity gains and crypto under both regimes for FY 2026-27.</p><a class="go" href="tools.html#tax">Estimate tax</a></div>
+  </div>
+</div></section>
+
+<section><div class="wrap two">
+  <div>
+    <h2>Indian tax on investments, FY 2026-27</h2>
+    <p>The Union Budget 2026 left capital gains rates and income tax slabs unchanged. These are the numbers that matter most to investors.</p>
+    <p><a href="learn.html">Read the full guide</a></p>
+  </div>
+  <div class="table-wrap"><table class="data">
+    <thead><tr><th>Gain type</th><th class="r">Tax rate</th></tr></thead>
+    <tbody>
+      <tr><td>Listed equity, held 12 months or less</td><td class="r num">20%</td></tr>
+      <tr><td>Listed equity, held over 12 months</td><td class="r num">12.5% above &#8377;1.25 lakh</td></tr>
+      <tr><td>Debt mutual funds (bought after Apr 2023)</td><td class="r">Slab rate</td></tr>
+      <tr><td>Crypto and digital assets</td><td class="r num">30% flat</td></tr>
+      <tr><td>New regime: no tax up to</td><td class="r num">&#8377;12 lakh income*</td></tr>
+    </tbody></table>
+    <p class="hint" style="padding:10px 14px 0">*After the Section 87A rebate. Not available against special-rate capital gains.</p>
+  </div>
+</div></section>
+
+<div class="cta-band"><div class="wrap">
+  <h2>Want to talk it through with a person?</h2>
+  <a class="btn btn-ink" href="contact.html">Book a consultation</a>
+</div></div>
+</main>
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/markets.js"></script>
+<script>
+(function(){
+  var M = window.VeridianMarkets;
+  function draw(res){
+    var picks = [res.data.stocks[5], res.data.stocks[0], res.data.crypto[0], res.data.commodities[0], res.data.forex[0], res.data.crypto[1]];
+    document.getElementById("board-rows").innerHTML = picks.map(function(p){
+      return '<tr><td class="sym">'+p.sym+'<span class="nm">'+p.name+'</span></td><td class="px num">'+M.money(p.price,p.cur)+'</td><td class="ch num">'+M.change(p.chg).replace('class="up"','class="up"')+'</td></tr>';
+    }).join("");
+    var live = res.live.stocks || res.live.crypto || res.live.forex;
+    var b = document.getElementById("board-badge");
+    b.textContent = live ? "Live data" : "Sample data"; b.className = "badge " + (live ? "live" : "sample");
+  }
+  draw({data:M.SAMPLE, live:{}});
+  M.getMarkets().then(draw);
+})();
+</script>
+</body>
+</html>

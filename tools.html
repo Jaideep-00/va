@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Investing tools | Veridian Advisory</title>
+<meta name="description" content="Risk profile quiz, portfolio planner, asset screener, SIP calculator and Indian tax estimator.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="main">
+<div class="page-title"><div class="wrap">
+  <h1>Investing tools</h1>
+  <p>Start with the risk quiz. Your result carries into the planner and the screener.</p>
+</div></div>
+
+<section style="padding-top:36px"><div class="wrap">
+<div class="tabs" role="tablist" aria-label="Tools">
+  <button class="tab" role="tab" data-tab="quiz" aria-selected="true">Risk quiz</button>
+  <button class="tab" role="tab" data-tab="alloc" aria-selected="false">Portfolio planner</button>
+  <button class="tab" role="tab" data-tab="screen" aria-selected="false">Screener</button>
+  <button class="tab" role="tab" data-tab="sip" aria-selected="false">SIP calculator</button>
+  <button class="tab" role="tab" data-tab="tax" aria-selected="false">Tax estimator</button>
+</div>
+
+<!-- Quiz -->
+<div class="panel" id="p-quiz">
+  <div class="tool">
+    <form id="quiz-form"><div id="quiz-qs"></div><button class="btn btn-ink" type="submit">Get my risk profile</button></form>
+    <div>
+      <div class="result" id="quiz-result" hidden></div>
+      <div id="quiz-intro" class="prose"><h2 style="margin-top:0">How the quiz works</h2>
+      <p>Eight questions about your time horizon, income, savings and how you react to losses. Your answers score you as Conservative, Moderate, Growth or Aggressive.</p>
+      <p>If you need the money within three years, or have no emergency fund, we cap the result at Moderate. Your profile is saved in this browser only.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- Allocation -->
+<div class="panel" id="p-alloc" hidden>
+  <div class="tool">
+    <div>
+      <div class="field"><label for="al-amount">Amount to invest (&#8377;)</label><input id="al-amount" type="number" min="0" step="1000" value="500000"></div>
+      <div class="field"><label for="al-profile">Risk profile</label><select id="al-profile"></select><div class="hint">Pre-filled from your quiz result.</div></div>
+      <div class="field"><label for="al-horizon">Years until you need the money</label><input id="al-horizon" type="number" min="0" max="50" value="7"></div>
+    </div>
+    <div id="al-out"></div>
+  </div>
+</div>
+
+<!-- Screener -->
+<div class="panel" id="p-screen" hidden>
+  <p id="sc-profile-note" class="muted"></p>
+  <div class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
+    <div class="field"><label for="sc-type">Type</label><select id="sc-type"><option value="all">All</option><option>ETF</option><option>Stock</option><option>Debt</option><option>Commodity</option><option>Crypto</option></select></div>
+    <div class="field"><label for="sc-risk">Maximum risk</label><select id="sc-risk"><option value="1">Low</option><option value="2">Medium</option><option value="3">High</option><option value="4" selected>Very high</option></select></div>
+    <div class="field"><label for="sc-yield">Minimum yield (%)</label><input id="sc-yield" type="number" min="0" step="0.1" value="0"></div>
+    <div class="field"><label for="sc-pe">Maximum P/E (0 = any)</label><input id="sc-pe" type="number" min="0" step="1" value="0"></div>
+    <div class="field"><label for="sc-sort">Sort by</label><select id="sc-sort"><option value="risk">Lowest risk</option><option value="yield">Highest yield</option><option value="vol">Lowest volatility</option></select></div>
+  </div>
+  <div id="sc-out"></div>
+  <div class="notice"><b>Sample data:</b> risk, volatility, yield and P/E figures are rounded illustrations to show how the screener works. They are not live and not recommendations. Check current figures with the fund factsheet or a data provider before acting.</div>
+</div>
+
+<!-- SIP -->
+<div class="panel" id="p-sip" hidden>
+  <div class="tool">
+    <div>
+      <div class="field"><label for="sip-amt">Monthly investment (&#8377;)</label><input id="sip-amt" type="number" min="0" step="500" value="10000"></div>
+      <div class="field"><label for="sip-ret">Expected return per year (%)</label><input id="sip-ret" type="number" min="0" max="40" step="0.5" value="11"></div>
+      <div class="field"><label for="sip-yrs">Years</label><input id="sip-yrs" type="number" min="1" max="50" value="15"></div>
+      <div class="field"><label for="sip-step">Yearly increase in SIP (%)</label><input id="sip-step" type="number" min="0" max="30" value="5"></div>
+      <div class="field"><label for="sip-inf">Inflation per year (%)</label><input id="sip-inf" type="number" min="0" max="20" step="0.5" value="6"></div>
+    </div>
+    <div id="sip-out"></div>
+  </div>
+</div>
+
+<!-- Tax -->
+<div class="panel" id="p-tax" hidden>
+  <div class="tool">
+    <div>
+      <p class="hint" style="margin-top:0">Annual figures in rupees. Individual resident under 60, FY 2026-27.</p>
+      <div class="field"><label for="tx-salary">Salary income</label><input id="tx-salary" type="number" min="0" step="10000" value="1500000"></div>
+      <div class="field"><label for="tx-other">Other income (interest, rent)</label><input id="tx-other" type="number" min="0" step="1000" value="0"></div>
+      <div class="field"><label for="tx-ded">Deductions, old regime only (80C, 80D, HRA...)</label><input id="tx-ded" type="number" min="0" step="1000" value="200000"></div>
+      <div class="field"><label for="tx-stcg">Short-term gains, listed equity and equity funds</label><input id="tx-stcg" type="number" min="0" step="1000" value="0"><div class="hint">Held 12 months or less. Taxed at 20%.</div></div>
+      <div class="field"><label for="tx-ltcg">Long-term gains, listed equity and equity funds</label><input id="tx-ltcg" type="number" min="0" step="1000" value="300000"><div class="hint">Held over 12 months. First &#8377;1.25 lakh is exempt, the rest is taxed at 12.5%.</div></div>
+      <div class="field"><label for="tx-slab">Other gains taxed at slab rates</label><input id="tx-slab" type="number" min="0" step="1000" value="0"><div class="hint">Debt funds, foreign shares held 24 months or less, gold ETFs held 12 months or less.</div></div>
+      <div class="field"><label for="tx-crypto">Crypto and other digital asset gains</label><input id="tx-crypto" type="number" min="0" step="1000" value="0"><div class="hint">Flat 30%, no loss set-off.</div></div>
+    </div>
+    <div>
+      <div id="tx-out"></div>
+      <div class="prose" style="margin-top:24px">
+        <h3>What this estimate leaves out</h3>
+        <ul class="muted">
+          <li>Surcharge on income above &#8377;50 lakh, and surcharge caps on capital gains.</li>
+          <li>Adjusting the basic exemption against capital gains when other income is low.</li>
+          <li>Foreign shares held more than 24 months (12.5% long-term rate), and gold or property gains. Enter these under the right field yourself.</li>
+          <li>Senior citizen slabs, NRI rules, TDS credits, set-off and carry-forward of losses.</li>
+        </ul>
+        <p class="hint">Slabs and rates checked against published summaries of the Union Budget 2026 position (no slab changes). Confirm with a chartered accountant before filing.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</div></section>
+</main>
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/tax.js"></script>
+<script src="js/tools.js"></script>
+</body>
+</html>
