@@ -8,7 +8,7 @@
 // Note: this is a static site, so any key you put here is visible to anyone who opens the site.
 // Free keys are fine for a demo. For a public launch, route requests through your own server.
 window.VERIDIAN_CONFIG = {
-  FINNHUB_KEY: "dc2hobhr01qjj5fioj7gdc2hobhr01qjj5fioj80",
+  FINNHUB_KEY: "",
   COINGECKO_KEY: "",
   REFRESH_SECONDS: 60,
   CONTACT_EMAIL: "hello@veridian-advisory.example",
